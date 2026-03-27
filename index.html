@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Formulário ONG</title>
+
+<style>
+  body { font-family: Arial; padding: 20px; }
+  input, select, textarea { display: block; margin: 8px 0; padding: 5px; }
+  .erro { color: red; font-size: 12px; }
+</style>
+
+</head>
+<body>
+
+<h2>Formulário de Adoção</h2>
+
+<form id="formulario">
+
+<input type="text" id="nome" placeholder="Nome Completo">
+<div id="erro_nome" class="erro"></div>
+
+<input type="text" id="email" placeholder="Email">
+<div id="erro_email" class="erro"></div>
+
+<input type="text" id="telefone" placeholder="Telefone">
+<div id="erro_telefone" class="erro"></div>
+
+<input type="text" id="cpf" placeholder="CPF">
+<div id="erro_cpf" class="erro"></div>
+
+<input type="number" id="idade" placeholder="Idade">
+<div id="erro_idade" class="erro"></div>
+
+<input type="text" id="cidade" placeholder="Cidade">
+<div id="erro_cidade" class="erro"></div>
+
+<select id="moradia">
+  <option value="">Tipo de moradia</option>
+  <option value="casa">Casa</option>
+  <option value="apartamento">Apartamento</option>
+</select>
+<div id="erro_moradia" class="erro"></div>
+
+<select id="quintal">
+  <option value="">Possui quintal?</option>
+  <option value="sim">Sim</option>
+  <option value="nao">Não</option>
+</select>
+<div id="erro_quintal" class="erro"></div>
+
+<select id="pet">
+  <option value="">Já teve pet?</option>
+  <option value="sim">Sim</option>
+  <option value="nao">Não</option>
+</select>
+<div id="erro_pet" class="erro"></div>
+
+<input type="number" id="horas" placeholder="Horas sozinho">
+<div id="erro_horas" class="erro"></div>
+
+<textarea id="motivo" placeholder="Motivo da adoção"></textarea>
+<div id="erro_motivo" class="erro"></div>
+
+<label>
+  <input type="checkbox" id="termo"> Aceito o termo
+</label>
+<div id="erro_termo" class="erro"></div>
+
+<button type="submit">Enviar</button>
+
+</form>
+
+<h3 id="resultado"></h3>
+
+<script>
+
+let form = document.getElementById('formulario');
+const cpfsCadastrados = ["12345678900", "11122233344"];
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  let valido = true;
+
+  let nome = document.getElementById('nome').value;
+  let email = document.getElementById('email').value;
+  let telefone = document.getElementById('telefone').value;
+  let cpf = document.getElementById('cpf').value;
+  let idade = document.getElementById('idade').value;
+  let cidade = document.getElementById('cidade').value;
+  let moradia = document.getElementById('moradia').value;
+  let quintal = document.getElementById('quintal').value;
+  let pet = document.getElementById('pet').value;
+  let horas = document.getElementById('horas').value;
+  let motivo = document.getElementById('motivo').value;
+  let termo = document.getElementById('termo').checked;
+
+  
+  document.querySelectorAll('.erro').forEach(e => e.textContent = '');
+
+  
+  if (nome.length < 3) {
+    erro_nome.textContent = "Nome inválido";
+    valido = false;
+  }
+
+  if (!email.includes('@')) {
+    erro_email.textContent = "Email inválido";
+    valido = false;
+  }
+
+  if (telefone.length < 8 || isNaN(telefone)) {
+    erro_telefone.textContent = "Telefone inválido";
+    valido = false;
+  }
+
+  if (cpf === "") {
+    erro_cpf.textContent = "CPF obrigatório";
+    valido = false;
+  }
+
+  if (cpfsCadastrados.includes(cpf)) {
+    erro_cpf.textContent = "CPF já cadastrado";
+    valido = false;
+  }
+
+  if (idade < 18) {
+    erro_idade.textContent = "Precisa ser maior de idade";
+    valido = false;
+  }
+
+  if (cidade === "") {
+    erro_cidade.textContent = "Cidade obrigatória";
+    valido = false;
+  }
+
+  if (moradia === "") {
+    erro_moradia.textContent = "Selecione a moradia";
+    valido = false;
+  }
+
+  if (quintal === "") {
+    erro_quintal.textContent = "Informe o quintal";
+    valido = false;
+  }
+
+  if (pet === "") {
+    erro_pet.textContent = "Informe experiência";
+    valido = false;
+  }
+
+  if (horas === "" || isNaN(horas)) {
+    erro_horas.textContent = "Horas inválidas";
+    valido = false;
+  }
+
+  if (motivo.length < 10 || ["quero", "porque sim"].includes(motivo.toLowerCase())) {
+    erro_motivo.textContent = "Motivo inválido";
+    valido = false;
+  }
+
+  if (!termo) {
+    erro_termo.textContent = "Aceite o termo";
+    valido = false;
+  }
+
+  
+  if (moradia === "apartamento" && quintal === "sim") {
+    alert("Apartamento não pode ter quintal");
+    valido = false;
+  }
+
+  if (horas > 8) {
+    let j = prompt("Animal ficará muito tempo sozinho. Justifique:");
+    if (!j) valido = false;
+  }
+
+  if (pet === "nao") {
+    alert("A ONG poderá acompanhar você");
+  }
+
+  if (!valido) return;
+
+  // resultado
+  resultado.innerHTML = `
+    Cadastro realizado! <br>
+    Nome: ${nome} <br>
+    Email: ${email} <br>
+    Cidade: ${cidade}
+  `;
+
+  form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
